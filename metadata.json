@@ -1,0 +1,6 @@
+{
+  "name": "VisionChat",
+  "description": "An AI-powered application that analyzes images and answers follow-up questions in real-time.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

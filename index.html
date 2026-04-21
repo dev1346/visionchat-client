@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionChat | Ollama (Client Only)</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i data-lucide="camera"></i>
+            <h1>VisionChat</h1>
+        </div>
+        <div class="header-actions">
+            <button id="theme-toggle-btn" title="Toggle Theme">
+                <i data-lucide="sun"></i>
+            </button>
+            <button id="settings-btn" title="Settings">
+                <i data-lucide="settings"></i>
+            </button>
+            <button id="new-chat-btn" title="New Chat">
+                <i data-lucide="refresh-cw"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div id="image-selection" class="selection-container">
+            <div class="upload-card">
+                <div class="icon-circle">
+                    <i data-lucide="image"></i>
+                </div>
+                <h2>Select Image</h2>
+                <p>Upload an image, provide a link, or use the camera.</p>
+                
+                <div id="drop-area" class="drop-area">
+                    <div class="drop-area-content">
+                        <i data-lucide="upload-cloud"></i>
+                        <span>Drag & Drop Image Here</span>
+                        <small>or click "From Computer" below</small>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="upload-btn" class="primary-btn">
+                        <i data-lucide="upload"></i>
+                        From Computer
+                    </button>
+                    <button id="camera-btn" class="secondary-btn">
+                        <i data-lucide="camera"></i>
+                        Use Camera
+                    </button>
+                    <button id="url-toggle-btn" class="secondary-btn">
+                        <i data-lucide="link"></i>
+                        Image URL / Link
+                    </button>
+                    <input type="file" id="file-input" hidden accept="image/*">
+                </div>
+
+                <div id="url-input-container" class="url-input-container hidden">
+                    <form id="url-form">
+                        <input type="url" id="image-url" placeholder="https://example.com/image.jpg" required>
+                        <button type="submit" class="mini-btn">OK</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div id="chat-interface" class="chat-container hidden">
+            <div class="preview-panel">
+                <div class="image-wrapper">
+                    <img id="preview-img" src="" alt="Preview">
+                </div>
+            </div>
+
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <div class="header-info">
+                        <i data-lucide="message-square"></i>
+                        <span>Conversation</span>
+                    </div>
+                    <button id="clear-chat-btn" class="text-btn" title="Clear chat">
+                        <i data-lucide="trash-2"></i>
+                        <span>Clear</span>
+                    </button>
+                </div>
+                <div id="chat-messages" class="messages-list">
+                    <!-- Messages will be inserted here -->
+                </div>
+                <div class="input-area">
+                    <form id="chat-form">
+                        <input type="text" id="chat-input" placeholder="Ask something about the image..." autocomplete="off">
+                        <button type="submit" id="send-btn">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Ollama Server URL (Direct Browser Access)</label>
+                    <input type="text" id="setting-ollama-url" placeholder="http://localhost:11434">
+                    <small style="display: block; margin-top: 4px; color: var(--text-secondary); line-height: 1.2;">
+                        Note: You must configure Ollama to allow CORS from this origin. 
+                        Set OLLAMA_ORIGINS="*" environment variable for Ollama.
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label>Model Name</label>
+                    <input type="text" id="setting-model-name" placeholder="gemma4:e4b">
+                </div>
+                <div class="form-group">
+                    <label>API Key (Optional)</label>
+                    <input type="password" id="setting-api-key" placeholder="Bearer Token">
+                </div>
+                <button id="save-settings" class="primary-btn w-full">Save Changes</button>
+                <div class="divider"></div>
+                <button id="hard-reset-btn" class="danger-btn w-full">
+                    <i data-lucide="bomb"></i>
+                    Reset App & Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="camera-modal" class="modal hidden">
+        <div class="modal-content camera-content">
+            <div class="modal-header">
+                <h3>Camera</h3>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <video id="camera-video" autoplay playsinline muted></video>
+                    <canvas id="camera-canvas" class="hidden"></canvas>
+                </div>
+                <div class="camera-controls">
+                    <button id="capture-btn" class="primary-btn">
+                        <i data-lucide="camera"></i>
+                        Capture Photo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="error-toast" class="toast hidden"></div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
